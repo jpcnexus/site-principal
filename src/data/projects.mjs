@@ -130,7 +130,7 @@ export const projects = [
       { src: 'galeria-3.webp', alt: 'Galeria de fotos reais de mesas instaladas nos clientes da Bilhar Dourado' },
       { src: 'mobile.webp', alt: 'Site Bilhar Dourado aberto em tela de celular', mobile: true },
     ],
-    servicos: ['sites', 'automacoes'],
+    servicos: ['sites'],
   },
 
   // ---- Projetos guardados (ativar quando houver imagens reais e status definido) ----

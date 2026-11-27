@@ -18,8 +18,8 @@ const caseLines = {
   },
   'solucoes-digitais': {
     q: 'Meus links, produtos e preços estão espalhados.',
-    label: 'Página de links ou catálogo',
-    d: 'Tudo organizado numa página bonita com a sua marca, fácil de mandar no WhatsApp ou pôr na bio. Pode vir com QR Code.',
+    label: 'Link delivery/agenda ou de contatos',
+    d: 'Um link com a sua marca para receber pedidos, marcar horários ou reunir seus contatos. Fácil de mandar no WhatsApp.',
   },
   automacoes: {
     q: 'Anoto clientes e horários em papel, planilha ou mensagens soltas.',
@@ -43,7 +43,7 @@ const faq = [
 export function home() {
   const projects = activeProjects;
   const marquee1 = [['SITES', '/servicos/sites/'], ['LANDING PAGES', '/servicos/landing-pages/', true], ['SOLUÇÕES DIGITAIS', '/servicos/solucoes-digitais/'], ['SITES', '/servicos/sites/']];
-  const marquee2 = [['SISTEMAS', '/servicos/automacoes/'], ['AUTOMAÇÕES', '/servicos/automacoes/', true], ['QR CODES', '/servicos/solucoes-digitais/'], ['CATÁLOGOS', '/servicos/solucoes-digitais/']];
+  const marquee2 = [['DELIVERY', '/servicos/solucoes-digitais/'], ['AGENDA ONLINE', '/servicos/solucoes-digitais/', true], ['QR CODES', '/servicos/solucoes-digitais/'], ['PÁGINAS DE LINKS', '/servicos/solucoes-digitais/']];
   const row = (items) => items.map(([t, h, fill]) => `<a href="${h}"${fill ? ' class="is-fill"' : ''} tabindex="-1">${t}</a><span class="dot">●</span>`).join('');
 
   const body = `
@@ -123,8 +123,8 @@ export function home() {
 <section class="h-case" data-bg="#0B0F14" aria-labelledby="h-case-title">
   <div class="h-wide">
     <div class="section-head is-center"><p class="eyebrow" data-scramble>Qual é o seu caso?</p>
-      <h2 id="h-case-title" class="section-title h-split">Qual destes problemas <span class="grad">é o seu?</span></h2><p class="section-text h-case-lead">Você não precisa saber nome técnico de nada. Toque no problema que parece com o seu e veja a solução e quanto custa.</p><p class="h-swipe" aria-hidden="true">Deslize para ver os 4 problemas →</p></div>
-    <ul class="h-cards">
+      <h2 id="h-case-title" class="section-title h-split">Qual destes problemas <span class="grad">é o seu?</span></h2><p class="section-text h-case-lead">Você não precisa saber nome técnico de nada. Toque no problema que parece com o seu e veja a solução e quanto custa.</p><p class="h-swipe" aria-hidden="true">Deslize para ver os ${services.length} problemas →</p></div>
+    <ul class="h-cards" data-n="${services.length}">
       ${services
         .map((s, i) => {
           const c = caseLines[s.slug];

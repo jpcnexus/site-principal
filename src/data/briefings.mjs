@@ -52,7 +52,7 @@ const dominio = {
 const cores = { id: 'cores', label: 'Sua marca tem cores definidas?', type: 'text', ph: 'Ex.: azul-marinho e dourado. Se não tiver, deixe em branco.' };
 const inspiracoes = { id: 'inspiracoes', label: 'Sites ou perfis que você gosta e que combinam com o estilo que deseja', type: 'textarea', ph: 'Cole até 3 links e, se quiser, diga o que gostou em cada um.', max: 600 };
 
-export const briefings = [
+const allBriefings = [
   {
     slug: 'site',
     servico: 'sites',
@@ -159,33 +159,34 @@ export const briefings = [
     ],
   },
   {
-    slug: 'catalogo',
+    slug: 'link-delivery-agenda',
     servico: 'solucoes-digitais',
-    nome: 'Catálogo digital',
-    titulo: 'Briefing do <span class="grad">catálogo digital</span>',
-    lead: 'Conte como são os seus produtos e como você recebe os pedidos hoje.',
+    nome: 'Link delivery/agenda',
+    titulo: 'Briefing do <span class="grad">link delivery/agenda</span>',
+    lead: 'Conte o que você vende ou quais serviços oferece, e como recebe pedidos ou marca horários hoje.',
     tempo: '6 minutos',
     etapas: [
       sobreVoce,
       {
-        titulo: 'Os produtos',
-        intro: 'O que vai aparecer no catálogo.',
+        titulo: 'O seu link',
+        intro: 'Para que ele vai servir e o que vai aparecer nele.',
         campos: [
-          { id: 'produtos', label: 'Que tipo de produto você vende?', type: 'textarea', req: true, ph: 'Ex.: roupas femininas, doces por encomenda, peças automotivas…', max: 600 },
-          { id: 'quantidade', label: 'Quantos produtos, mais ou menos?', type: 'one', opcoes: ['Até 20', 'De 20 a 50', 'De 50 a 100', 'Mais de 100'] },
-          { id: 'categorias', label: 'Quais categorias o catálogo deve ter?', type: 'text', ph: 'Ex.: vestidos, blusas, acessórios' },
-          { id: 'variacoes', label: 'Os produtos têm variações?', type: 'many', opcoes: ['Tamanho', 'Cor', 'Sabor', 'Não têm'], outro: true },
-          { id: 'precos', label: 'Os preços vão aparecer no catálogo?', type: 'one', opcoes: ['Sim', 'Não, só sob consulta', 'Alguns sim, outros não'] },
-          { id: 'fotos', label: 'Você tem fotos dos produtos?', type: 'one', opcoes: ['Sim, de todos', 'De alguns', 'Ainda não'] },
+          { id: 'uso', label: 'Para que você vai usar o link?', type: 'one', req: true, opcoes: ['Delivery (receber pedidos)', 'Agenda (marcar horários)', 'Os dois'] },
+          { id: 'oferta', label: 'O que você vende ou quais serviços oferece?', type: 'textarea', req: true, ph: 'Ex.: lanches e porções; ou corte, escova e manicure…', max: 600 },
+          { id: 'quantidade', label: 'Quantos itens ou serviços, mais ou menos?', type: 'one', opcoes: ['Até 20', 'De 20 a 50', 'De 50 a 100', 'Mais de 100'] },
+          { id: 'categorias', label: 'Como os itens se dividem?', type: 'text', ph: 'Ex.: lanches, bebidas, sobremesas; ou cabelo, unhas, sobrancelha' },
+          { id: 'precos', label: 'Os preços vão aparecer no link?', type: 'one', opcoes: ['Sim', 'Não, só sob consulta', 'Alguns sim, outros não'] },
+          { id: 'fotos', label: 'Você tem fotos dos produtos ou do seu trabalho?', type: 'one', opcoes: ['Sim, de todos', 'De alguns', 'Ainda não'] },
         ],
       },
       {
-        titulo: 'Pedidos e visual',
-        intro: 'Como o cliente compra e como o catálogo deve parecer.',
+        titulo: 'Pedidos, horários e visual',
+        intro: 'Como o cliente pede ou agenda, e como o link deve parecer.',
         campos: [
-          { id: 'pedido', label: 'Como o cliente faz o pedido?', type: 'one', req: true, opcoes: ['Pelo WhatsApp', 'Pelo Instagram', 'Na loja física'], outro: true },
-          { id: 'entrega', label: 'Como o cliente recebe?', type: 'many', opcoes: ['Entrega', 'Retirada no local', 'Envio pelos Correios'], outro: true },
-          { id: 'atualizacao', label: 'Com que frequência os produtos ou preços mudam?', type: 'one', opcoes: ['Toda semana', 'Todo mês', 'Raramente'] },
+          { id: 'finaliza', label: 'Como o cliente finaliza o pedido ou o agendamento?', type: 'one', req: true, opcoes: ['Mensagem pronta no WhatsApp', 'Pelo Instagram'], outro: true },
+          { id: 'entrega', label: 'Se for delivery: como o cliente recebe?', type: 'many', opcoes: ['Entrega', 'Retirada no local', 'Envio pelos Correios', 'Não se aplica'], outro: true },
+          { id: 'horarios', label: 'Se for agenda: dias e horários de atendimento', type: 'text', ph: 'Ex.: segunda a sábado, das 9h às 18h' },
+          { id: 'atualizacao', label: 'Com que frequência os itens, preços ou horários mudam?', type: 'one', opcoes: ['Toda semana', 'Todo mês', 'Raramente'] },
           { id: 'qr', label: 'Quer um QR Code para imprimir (balcão, sacola, cartão)?', type: 'one', opcoes: ['Sim', 'Não', 'Talvez'] },
           materiais(),
           cores,
@@ -197,6 +198,7 @@ export const briefings = [
   {
     slug: 'sistema',
     servico: 'automacoes',
+    ativo: false, // volta junto com o serviço de sistemas
     nome: 'Sistema sob medida',
     titulo: 'Briefing do <span class="grad">sistema</span>',
     lead: 'Conte como é o seu dia a dia hoje. Antes de qualquer proposta, avaliamos se um sistema realmente vale a pena no seu caso.',
@@ -227,4 +229,5 @@ export const briefings = [
   },
 ];
 
+export const briefings = allBriefings.filter((b) => b.ativo !== false);
 export const getBriefing = (slug) => briefings.find((b) => b.slug === slug);

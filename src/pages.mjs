@@ -130,9 +130,9 @@ ${ctaBanner()}
 `;
   return page({
     path: '/servicos/',
-    title: 'Serviços: Sites, Landing Pages, Soluções Digitais e Automações',
+    title: 'Serviços: Sites, Landing Pages e Soluções Digitais',
     description:
-      'Conheça os serviços da Nexus JPC: sites institucionais, landing pages, soluções digitais e sistemas sob medida.',
+      'Conheça os serviços da Nexus JPC: sites institucionais, landing pages e soluções digitais, como página de links e link delivery/agenda.',
     active: 'servicos',
     body,
     crumbs,
@@ -569,8 +569,7 @@ export function contact() {
   const tipos = [
     ['sites', 'Site institucional'],
     ['landing-pages', 'Landing page'],
-    ['solucoes-digitais', 'Solução digital (links, catálogo, QR Code)'],
-    ['automacoes', 'Sistema ou automação'],
+    ['solucoes-digitais', 'Página de links, link delivery/agenda ou QR Code'],
     ['outro', 'Outro / ainda não sei'],
   ];
   const body = `

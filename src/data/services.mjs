@@ -1,7 +1,7 @@
 // Dados centrais dos serviços. Cada item gera /servicos/<slug>/.
-// Sem preços, prazos ou promessas de resultado: esses dependem de cada projeto.
+// `ativo: false` tira o serviço do site (página, cartas, rodapé, contato e briefing) até ser reativado.
 
-export const services = [
+const allServices = [
   {
     slug: 'sites',
     preco: { valor: 'R$ 1.000', nota: 'site com até 5 páginas' },
@@ -87,36 +87,38 @@ export const services = [
   },
   {
     slug: 'solucoes-digitais',
-    preco: { valor: 'R$ 150', nota: 'página de links; catálogo digital com QR Code a partir de R$ 300' },
+    preco: { valor: 'R$ 150', nota: 'página de links; link delivery/agenda a partir de R$ 300' },
     icon: 'qr',
     titulo: 'Soluções Digitais',
-    curto: 'Links, catálogos, QR Codes e ferramentas sob medida.',
+    curto: 'Página de links, link delivery/agenda e QR Codes.',
     descricao:
-      'Páginas de links, catálogos, QR Codes e ferramentas digitais para facilitar a rotina do negócio.',
+      'Página de links, link delivery/agenda, QR Codes e ferramentas digitais para facilitar a rotina do negócio.',
     seoTitle: 'Soluções Digitais para Negócios',
     intro:
-      'Nem todo negócio precisa de um site completo para começar. Muitas vezes, uma página de links bem-feita, um catálogo digital ou um QR Code que leva ao lugar certo já resolve um problema real do dia a dia.',
+      'Nem todo negócio precisa de um site completo para começar. Muitas vezes, uma página de links bem-feita, um link de delivery ou de agenda, ou um QR Code que leva ao lugar certo já resolve um problema real do dia a dia.',
     paraQuem: [
       'Negócios que divulgam muitos links nas redes sociais',
-      'Comércios que querem um catálogo fácil de compartilhar',
+      'Delivery e comércios que recebem pedidos pelo WhatsApp',
+      'Profissionais que trabalham com horário marcado',
       'Eventos, cardápios e materiais impressos que precisam de QR Code',
       'Quem precisa de uma pequena ferramenta web para uma tarefa específica',
     ],
     problemas: [
       { t: 'Links desorganizados', d: 'Uma página única com a identidade da marca reúne todos os canais em um só endereço.' },
-      { t: 'Catálogo que não circula', d: 'PDFs pesados e fotos soltas dificultam a escolha. Um catálogo digital abre rápido no celular e leva direto ao pedido.' },
+      { t: 'Pedidos e horários bagunçados', d: 'Cardápio em PDF, fotos soltas e horários combinados por mensagem confundem o cliente. Um link delivery/agenda abre rápido no celular e leva direto ao pedido ou ao agendamento.' },
       { t: 'Impresso sem conexão', d: 'QR Codes conectam folhetos, embalagens e placas a conteúdos sempre atualizados.' },
     ],
     funcionalidades: [
       'Páginas de links com a identidade da marca',
-      'Catálogos digitais com pedido por WhatsApp',
+      'Link delivery/agenda: cardápio ou serviços com pedido e agendamento pelo WhatsApp',
       'QR Codes direcionados a páginas específicas',
       'Pequenas ferramentas web (calculadoras, simuladores, checklists)',
       'Aplicações web que funcionam no navegador do celular',
     ],
     exemplos: [
       'Página de links para perfil profissional',
-      'Catálogo de produtos com botão de pedido',
+      'Cardápio de delivery com botão de pedido',
+      'Lista de serviços com agendamento pelo WhatsApp',
       'QR Code em material impresso levando a uma página de oferta',
     ],
     faq: [
@@ -127,6 +129,7 @@ export const services = [
   },
   {
     slug: 'automacoes',
+    ativo: false, // ainda não oferecido; mude para true quando for entregar
     preco: { valor: 'R$ 1.500', nota: 'após avaliação técnica do projeto' },
     icon: 'workflow',
     titulo: 'Sistemas e Automações',
@@ -167,4 +170,6 @@ export const services = [
   },
 ];
 
+export const services = allServices.filter((s) => s.ativo !== false);
+export const inactiveServices = allServices.filter((s) => s.ativo === false);
 export const getService = (slug) => services.find((s) => s.slug === slug);

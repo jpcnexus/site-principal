@@ -1,6 +1,7 @@
 // Layout compartilhado: <head>, header, footer, breadcrumbs e componentes reutilizáveis.
 import { site, social, email, waLink } from './config.mjs';
 import { shortName } from './data/projects.mjs';
+import { services } from './data/services.mjs';
 
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -114,10 +115,7 @@ function footer() {
       <div class="footer-col">
         <h2 class="footer-title">Serviços</h2>
         <ul>
-          <li><a href="/servicos/sites/">Sites Institucionais</a></li>
-          <li><a href="/servicos/landing-pages/">Landing Pages</a></li>
-          <li><a href="/servicos/solucoes-digitais/">Soluções Digitais</a></li>
-          <li><a href="/servicos/automacoes/">Sistemas e Automações</a></li>
+          ${services.map((s) => `<li><a href="/servicos/${s.slug}/">${esc(s.titulo)}</a></li>`).join('\n          ')}
         </ul>
       </div>
       ${socials}

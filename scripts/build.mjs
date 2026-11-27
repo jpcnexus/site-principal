@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { site } from '../src/config.mjs';
 import { projects } from '../src/data/projects.mjs';
 import * as P from '../src/pages.mjs';
+import { inactiveServices } from '../src/data/services.mjs';
 import { briefingPage, briefingIndex } from '../src/briefing.mjs';
 import { briefings } from '../src/data/briefings.mjs';
 
@@ -41,6 +42,21 @@ out('/404.html', P.notFound());
 // Briefings: links para enviar aos clientes (noindex, fora do sitemap e do menu)
 out('/briefing/', briefingIndex(), { sitemap: false });
 for (const b of briefings) out(`/briefing/${b.slug}/`, briefingPage(b), { sitemap: false });
+
+// Endereços antigos ou de serviços desativados: levam para a página certa (evita 404 em links já enviados)
+const redirects = [
+  ['/briefing/catalogo/', '/briefing/link-delivery-agenda/'],
+  ...inactiveServices.map((s) => [`/servicos/${s.slug}/`, '/servicos/']),
+  ...['sistema'].filter((slug) => !briefings.some((b) => b.slug === slug)).map((slug) => [`/briefing/${slug}/`, '/briefing/']),
+];
+const redirectPage = (to) => `<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Nexus JPC</title>
+<meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${site.url}${to}">
+<script>location.replace(${JSON.stringify(to)} + location.search)</script>
+<style>body{background:#0B0F14;color:#CBD5E1;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#22D3EE}</style>
+</head><body><p>Esta página mudou de endereço. <a href="${to}">Continuar</a></p></body></html>
+`;
+for (const [from, to] of redirects) out(from, redirectPage(to), { sitemap: false });
 
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

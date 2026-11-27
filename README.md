@@ -13,7 +13,6 @@ Site **multipáginas estático** (HTML, CSS e JavaScript puros, sem dependência
 | `/servicos/sites/` | Sites Institucionais |
 | `/servicos/landing-pages/` | Landing Pages |
 | `/servicos/solucoes-digitais/` | Soluções Digitais |
-| `/servicos/automacoes/` | Sistemas e Automações |
 | `/projetos/` | Portfólio (filtros + busca) |
 | `/projetos/calma72/` | Case Calma72 |
 | `/projetos/ceia/` | Case Ceia no Seu Orçamento |
@@ -21,8 +20,10 @@ Site **multipáginas estático** (HTML, CSS e JavaScript puros, sem dependência
 | `/sobre/` | Sobre a Nexus JPC |
 | `/contato/` | Contato e orçamento (formulário → WhatsApp) |
 | `/briefing/` | Briefings por serviço (links para enviar aos clientes; fora do Google e do menu) |
-| `/briefing/site/`, `/landing-page/`, `/pagina-de-links/`, `/catalogo/`, `/sistema/` | Briefing de cada serviço |
+| `/briefing/site/`, `/landing-page/`, `/pagina-de-links/`, `/link-delivery-agenda/` | Briefing de cada serviço |
 | `/404.html` | Página de erro personalizada |
+
+**Sistemas e Automações** está desativado (`ativo: false` em `src/data/services.mjs` e no briefing `sistema`; a linha da tabela de preços está comentada em `src/config.mjs`). Os endereços antigos `/servicos/automacoes/`, `/briefing/sistema/` e `/briefing/catalogo/` levam para a página certa.
 
 QR Turismo e RABICA estão cadastrados, mas **desativados** (`ativo: false`) até haver imagens reais e status definido.
 

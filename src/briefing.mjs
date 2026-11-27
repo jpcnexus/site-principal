@@ -8,7 +8,7 @@ const precoDe = {
   site: 'Site do seu negócio',
   'landing-page': 'Landing page',
   'pagina-de-links': 'Página de links',
-  catalogo: 'Catálogo digital',
+  'link-delivery-agenda': 'Link delivery/agenda',
   sistema: 'Sistema sob medida',
 };
 const preco = (slug) => pricing.tabela.find((t) => t.nome === precoDe[slug])?.valor;
