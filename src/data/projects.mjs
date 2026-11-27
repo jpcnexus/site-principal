@@ -96,19 +96,19 @@ export const projects = [
     referencia: 'R$ 1.000', // quanto um cliente pagaria por um projeto semelhante (tabela atual)
     destaque: true,
     nome: 'Bilhar Dourado',
-    categoria: 'Site Comercial e Sistema',
-    tags: ['sites', 'solucoes', 'dev'],
+    categoria: 'Site Comercial',
+    tags: ['sites'],
     tipo: 'Projeto de negócio',
-    status: { label: 'Site publicado · Sistema em desenvolvimento', tone: 'mixed' },
+    status: { label: 'Site publicado', tone: 'live' },
     url: 'https://bilhardourado.nexusjpc.com.br',
     resumo:
-      'Presença digital para aluguel de mesas de sinuca em Foz do Iguaçu e região. O site comercial está publicado; o sistema de gestão está em desenvolvimento.',
+      'Presença digital para aluguel de mesas de sinuca em Foz do Iguaçu e região.',
     contexto:
       'A Bilhar Dourado trabalha com aluguel, venda e reforma de mesas de sinuca em Foz do Iguaçu e região, além de parcerias com bares e estabelecimentos. O atendimento acontece principalmente pelo WhatsApp.',
     objetivo:
       'Apresentar os modelos de mesa, as condições de locação e os serviços de forma clara, levando o visitante direto para uma conversa no WhatsApp.',
     solucao:
-      'Um site comercial com modelos desenhados em escala, condições de locação explicadas com transparência, galeria de fotos reais, passo a passo de contratação e perguntas frequentes. Em paralelo, está em desenvolvimento um sistema de gestão para cadastro de clientes, disponibilidade das mesas e organização operacional.',
+      'Um site comercial com modelos desenhados em escala, condições de locação explicadas com transparência, galeria de fotos reais, passo a passo de contratação e perguntas frequentes.',
     funcionalidades: [
       'Modelos de mesa com desenho em escala e medidas',
       'Chamadas para WhatsApp em todas as seções',
@@ -116,11 +116,6 @@ export const projects = [
       'Galeria de fotos reais com ampliação',
       'Passo a passo de contratação e perguntas frequentes',
       'Layout responsivo, pensado para celular',
-    ],
-    planejado: [
-      'Sistema de gestão: cadastro de clientes',
-      'Controle de disponibilidade das mesas',
-      'Organização operacional da locação',
     ],
     tecnologias: ['Vite', 'JavaScript', 'CSS'],
     imagens: [

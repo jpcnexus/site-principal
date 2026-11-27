@@ -263,7 +263,7 @@ export function projectsIndex() {
 ${pageHero({
   eyebrow: 'Portfólio',
   title: 'Projetos e <span class="grad">experiências digitais</span>',
-  text: 'Trabalhos autorais, demonstrações e soluções em desenvolvimento. Cada projeto mostra o status real em que está.',
+  text: 'Projetos reais, publicados e no ar. Cada um mostra o status real em que está.',
   crumbs,
 })}
 <section class="section section-tight" aria-label="Galeria de projetos">
@@ -271,6 +271,7 @@ ${pageHero({
     <div class="toolbar" data-reveal>
       <div class="filters" role="group" aria-label="Filtrar por categoria">
         ${categories
+          .filter((c) => counts[c.id] > 0)
           .map(
             (c) =>
               `<button type="button" class="filter${c.id === 'todos' ? ' is-active' : ''}" data-filter="${c.id}" aria-pressed="${c.id === 'todos'}"${counts[c.id] === 0 ? ' disabled' : ''}>${esc(c.label)} <span class="filter-count">${counts[c.id]}</span></button>`
